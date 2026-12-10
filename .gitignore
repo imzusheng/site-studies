@@ -11,6 +11,13 @@ Thumbs.db
 animejs/node_modules/
 animejs/dist/
 
+premotio/node_modules/
+premotio/dist/
+premotio/tsconfig.tsbuildinfo
+
+# premotio 原站分析产物（原站完整 HTML / 11 个 JS bundle / 抽取的 CSS 与截图，含原站版权内容，仅本地参考，不入库）
+premotio/docs/forensics/
+
 baseline-motion/node_modules/
 baseline-motion/dist/
 

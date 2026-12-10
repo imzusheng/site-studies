@@ -6,15 +6,16 @@
 
 ## 项目是什么
 
-`site-studies` 是「逐站临摹」合集：挑设计语言鲜明的网站，从零手写还原它的视觉语言与标志性动效。不看原站代码、不引用原站素材，全部原生 HTML/CSS/JS 自绘。
+`site-studies` 是「逐站临摹」合集：挑设计语言鲜明的网站，从零还原它的视觉语言与标志性动效。多数为原生 HTML/CSS/JS 自绘；`premotio/` 是例外——取证式 1:1 复刻，样式与素材取自原站，来源见 `premotio/NOTICE.md`。
 
-三期站点研究，都是零依赖静态站点：
+四期站点研究，前三个零依赖，`premotio/` 需要 Vite：
 
 | 目录 | 内容 |
 |---|---|
 | `dottxt/` | 复古终端 / 像素 brutalist，点云多形态重组等 16 项动效 |
 | `subscrr/` | 暖纸底 + 品牌橘玻璃拟态，20+ 项动效 |
 | `animejs/` | 赛博微光 + CAD 线稿，六幕分镜，用 Luma Remote A3.32 真实硬件（21 个 STL）；**需要 Vite**，见下 |
+| `premotio/` | premotio.com 取证式 1:1 复刻：React 19 + Three.js + GSAP 单场景跨屏叙事；**需要 Vite**，原站分析产物不入库 |
 
 另有两个网球游戏原型（不是站点临摹，是产品实验）：
 
@@ -35,6 +36,11 @@ cd dottxt && python -m http.server 8410
 cd animejs && npm run dev      # http://localhost:5173
 cd animejs && npm run validate # 跑 ../film-check.mjs
 
+# premotio：同样走 Vite，构建走 tsc + vite
+cd premotio && npm install
+cd premotio && npm run dev     # http://localhost:5173
+cd premotio && npm run build   # → dist/
+
 # baseline-club
 cd baseline-club && node tools/build.mjs      # 确定性打包单文件 HTML
 cd baseline-club && node tools/serve.mjs      # http://127.0.0.1:5183
@@ -51,6 +57,7 @@ cd baseline-motion && npm test
 
 - 各 study 目录自包含，互不引用；不要跨目录共享 CSS/JS。
 - 站点的名称与设计版权归原站，复刻文案为概括性改写，图形素材自绘，字体用开源替代。
+- `premotio/` 是取证式复刻的例外：`public/` 素材与样式来自原站，来源逐项记在 `premotio/NOTICE.md`；新增/替换素材时要同步更新该文件；原站 HTML / JS bundle 等分析产物放在 `premotio/docs/forensics/`，由 `.gitignore` 排除，不要提交。
 - `baseline-club/assets-source/` 记录原始素材来源与校验摘要；`.cache/` 里的原始 `.blend` 体积大，不入库。
 - 不要提交 `node_modules/`、`dist/`、原站分析产物（见 `.gitignore`）。
 

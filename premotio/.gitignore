@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# 原站分析产物（原站完整 HTML / 11 个 _nuxt bundle / 抽取的 CSS 与截图，含原站版权内容，仅本地参考，不入库）
+docs/forensics/
+
+# TypeScript 增量构建信息
+tsconfig.tsbuildinfo

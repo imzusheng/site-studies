@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>premotio — finished design into polished motion</title>
+    <meta
+      name="description"
+      content="premotio turns finished design into polished motion without sending you into a video editor. Pick a preset, drop in your work and export a looping video."
+    />
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="google" content="notranslate" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/InterTight-Variable.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/LoaderDigits.woff2" crossorigin />
+    <script>
+      if (matchMedia('(pointer: fine)').matches) {
+        document.documentElement.classList.add('has-ruler');
+      }
+      history.scrollRestoration = 'manual';
+      addEventListener('pagehide', function () {
+        history.scrollRestoration = 'manual';
+      });
+      if (location.hash) {
+        document.documentElement.dataset.place = location.hash;
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+    </script>
+    <noscript>
+      <style>
+        .app-loader { display: none; }
+        [data-reveal] { visibility: visible; }
+        .story__room { height: 0 !important; }
+        .story__stage { position: relative !important; transform: none !important; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
